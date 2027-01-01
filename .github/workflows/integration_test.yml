@@ -34,6 +34,7 @@ jobs:
       - name: Build KoReader
         run: |
           ls -R koreader
+          find koreader -name CMakeLists.txt
           cd koreader
           mkdir build
           cmake -B build -G Ninja
