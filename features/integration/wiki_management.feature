@@ -6,3 +6,4 @@ Feature: Wiki Source Management Integration
     And I enter a new wiki URL "https://example.wiki"
     And I click the "Add Source" button
     Then the wiki "example.wiki" should appear in the source list
+    And I should see "Hello World" on the screen

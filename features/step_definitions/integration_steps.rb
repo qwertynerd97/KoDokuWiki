@@ -31,6 +31,15 @@ Then('the wiki {string} should appear in the source list') do |wiki_name|
   puts "Verifying that #{wiki_name} was added..."
 end
 
+Then I should see "([^"]*)" on the screen
+  def i_should_see_on_the_screen(text)
+    # Capture screenshot and verify with OCR
+    system("scrot screenshot.png")
+    unless system("ruby tests/integration/verify_screen.rb --expected '#{text}' --screenshot screenshot.png")
+      raise "Could not find '#{text}' on the screen"
+    end
+  end
+
 # Record the test run
 Given('record the session') do
   # Start ffmpeg recording of the X11 display

@@ -29,7 +29,7 @@ jobs:
             unzip wget libsdl3-dev libdrm-dev libevdev-dev libinput-dev \
             libjpeg-dev libpng-dev libtiff-dev libgl1-mesa-dev \
             libx11-dev libxext-dev libxrandr-dev libxss-dev libxtst-dev \
-            xvfb xdotool ffmpeg luajit
+            xvfb xdotool ffmpeg luajit tesseract-ocr scrot
 
       - name: Build KoReader
         run: |
@@ -56,6 +56,10 @@ jobs:
             xdotool key Return; \
             sleep 5; \
             killall -9 koreader;
+            
+            # Capture and verify
+            scrot screenshot.png
+            ruby tests/integration/verify_screen.rb --expected 'Hello World' --screenshot screenshot.png;
             
             kill \$FFMPEG_PID
             "
