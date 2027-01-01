@@ -1,0 +1,16 @@
+{
+   "providers": [
+      {
+         "name": "llama-cpp",
+         "type": "openai",
+         "baseUrl": "http://gold-dragon.lan:55262/v1",
+         "apiKey": "P4RK3R"
+      }
+   ],
+   "models": [
+      {
+         "id": "ggml-org--gemma-4-12B-it-GGUF-Q8_0",
+         "provider": "llama-cpp"
+      }
+   ]
+}
