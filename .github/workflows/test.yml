@@ -1,4 +1,4 @@
-name: CI
+name: Compile-time Tests
 
 on:
   pull_request:
