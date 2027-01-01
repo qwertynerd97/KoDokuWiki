@@ -29,7 +29,7 @@ jobs:
             unzip wget libsdl3-dev libdrm-dev libevdev-dev libinput-dev \
             libjpeg-dev libpng-dev libtiff-dev libgl1-mesa-dev \
             libx11-dev libxext-dev libxrandr-dev libxss-dev libxtst-dev \
-            xvfb xdotool ffmpeg luajit-bin
+            xvfb xdotool ffmpeg luajit
 
       - name: Build KoReader
         run: |
