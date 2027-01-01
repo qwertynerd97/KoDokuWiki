@@ -1,0 +1,21 @@
+name: Compile-time Tests
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.1 luajit cucumber
+
+      - name: Run Cucumber tests
+        run: cucumber features/hello_world.feature
