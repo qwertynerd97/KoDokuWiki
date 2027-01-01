@@ -43,24 +43,22 @@ jobs:
 
       - name: Run Integration Tests with Recording
         run: |
-          # Start ffmpeg recording in the background
-          ffmpeg -f x11grab -s 1024x768 -i :99 -c:v libx264 -preset ultrafast -y recording.mp4 &
-          FFMPEG_PID=$!
-          
-          # Run KoReader inside Xvfb
-          # We use kodev run to start the emulator
           xvfb-run -s "-screen 0 1024x768x24" -- \
-            bash -c "cd koreader && ./kodev run & sleep 10; \
+            bash -c "
+            ffmpeg -f x11grab -s 1024x768 -i :99 -c:v libx264 -preset ultrafast -y recording.mp4 &
+            FFMPEG_PID=\$!
+            
+            cd koreader && ./kodev run & sleep 10; \
             # Simulate interactions (adjust coordinates as needed)
             xdotool key --clearmodifiers --delay 100 key%m; \
             sleep 2; \
             xdotool type 'https://example.wiki'; \
             xdotool key Return; \
             sleep 5; \
-            killall -9 koreader"
-          
-          # Stop recording
-          kill $FFMPEG_PID
+            killall -9 koreader;
+            
+            kill \$FFMPEG_PID
+            "
 
       - name: Upload Recording
         if: always()
